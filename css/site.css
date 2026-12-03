@@ -292,5 +292,5 @@ footer .bt{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 .legal h2{font-size:clamp(28px,3vw,40px);margin:40px 0 12px}
 .legal p{max-width:70ch;margin:0 0 10px}
 .legal a{border-bottom:1px solid currentColor}.legal a:hover{color:var(--or)}
-footer .bt a:hover{color:#FD9019}
+footer .bt a{color:#c9d0cc;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#FD9019}footer .bt a:hover{color:#FD9019}
 .nf{padding:clamp(80px,12vw,180px) 0;text-align:center}.nf h1{font-size:clamp(56px,8vw,120px)}.nf p{color:var(--mute);margin:20px 0 32px}
