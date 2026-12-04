@@ -145,7 +145,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',
 document.getElementById('ans').textContent=Math.max(14,new Date().getFullYear()-2012);
 document.getElementById('fm').addEventListener('submit',async e=>{e.preventDefault();
  const v=id=>document.getElementById(id).value.trim(), ok=document.getElementById('ok'), bt=e.target.querySelector('.send');
- const show=(m,err)=>{ok.textContent=m;ok.style.display='block';ok.style.color=err?'#b4532a':''};
+ const show=(m,err)=>{ok.className='ok';ok.textContent=m;ok.style.display='block';ok.style.color=err?'#b4532a':''};
  if(!v('f1')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f2'))){show('Merci d’indiquer votre nom et une adresse e-mail valide.',1);return;}
  const s='Projet : '+v('f3')+' — '+v('f1');
  const d={access_key:'3ad9a0fd-216f-41ab-abbb-a522dddbccf5',subject:'Site aor-archi.com — '+s,from_name:'Site aor-archi.com',
@@ -154,7 +154,7 @@ document.getElementById('fm').addEventListener('submit',async e=>{e.preventDefau
  bt.disabled=true;bt.textContent='Envoi…';
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
   const j=await r.json(); if(!j.success)throw 0;
-  e.target.reset();show('Merci, votre message est bien parti. Nous vous répondons rapidement.');bt.textContent='Envoyé';}
+  e.target.reset();ok.className='ok sent';ok.style.display='';ok.style.color='';ok.innerHTML='<span class="ic" aria-hidden="true">✓</span><div><b>Message envoyé !</b><span class="t">Merci, nous avons bien reçu votre demande. Nous vous répondons rapidement.</span></div>';bt.textContent='✓ Envoyé';bt.classList.add('done');ok.scrollIntoView({behavior:'smooth',block:'center'});}
  catch(_){bt.disabled=false;bt.textContent='Envoyer';
   const b='Nom : '+v('f1')+'\nE-mail : '+v('f2')+'\nTéléphone : '+v('f6')+'\nProjet : '+v('f3')+'\n\n'+v('f4');
   show('L’envoi n’a pas abouti. Votre messagerie va s’ouvrir avec votre message ; sinon, écrivez-nous à agence@aor-archi.com.',1);
