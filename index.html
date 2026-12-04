@@ -113,7 +113,7 @@
     <label><span class="cap mute">Votre projet</span><select id="f3"><option>Construction neuve</option><option>Surélévation</option><option>Extension</option><option>Rénovation</option><option>Bâtiment professionnel / ERP</option><option>Autre</option></select></label>
     <label><span class="cap mute">Quelques mots</span><textarea id="f4" placeholder="Ville, type de maison, ce que vous aimeriez changer…"></textarea></label>
     <button class="send" type="submit">Envoyer</button>
-    <p class="ok" id="ok" role="status">Votre messagerie s’ouvre avec votre message prêt à partir. Si rien ne s’ouvre, écrivez-nous directement à agence@aor-archi.com.</p>
+    <input type="checkbox" id="f5" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><p class="ok" id="ok" role="status" aria-live="polite"></p>
   </form>
 </div></section>
 </main>
@@ -142,12 +142,23 @@ document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',
  document.querySelectorAll('#grille .card').forEach(k=>k.hidden=k.dataset.c!==c);
  document.getElementById('nb').textContent='('+C[c]+')';}));
 document.getElementById('ans').textContent=Math.max(14,new Date().getFullYear()-2012);
-document.getElementById('fm').addEventListener('submit',e=>{e.preventDefault();
- const v=id=>document.getElementById(id).value.trim();
- const s='Projet : '+v('f3')+(v('f1')?' — '+v('f1'):'');
- const b='Nom : '+v('f1')+'\nContact : '+v('f2')+'\nProjet : '+v('f3')+'\n\n'+v('f4');
- location.href='mailto:agence@aor-archi.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);
- document.getElementById('ok').style.display='block'});
+document.getElementById('fm').addEventListener('submit',async e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim(), ok=document.getElementById('ok'), bt=e.target.querySelector('.send');
+ const show=(m,err)=>{ok.textContent=m;ok.style.display='block';ok.style.color=err?'#b4532a':''};
+ if(!v('f1')||!v('f2')){show('Merci d’indiquer votre nom et un moyen de vous joindre.',1);return;}
+ const s='Projet : '+v('f3')+' — '+v('f1');
+ const d={access_key:'3ad9a0fd-216f-41ab-abbb-a522dddbccf5',subject:'Site aor-archi.com — '+s,from_name:'Site aor-archi.com',
+  'Nom':v('f1'),'Contact':v('f2'),'Projet':v('f3'),'Message':v('f4')||'(aucun message)',botcheck:document.getElementById('f5').checked};
+ if(/@/.test(v('f2')))d.replyto=v('f2');
+ bt.disabled=true;bt.textContent='Envoi…';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  const j=await r.json(); if(!j.success)throw 0;
+  e.target.reset();show('Merci, votre message est bien parti. Nous vous répondons rapidement.');bt.textContent='Envoyé';}
+ catch(_){bt.disabled=false;bt.textContent='Envoyer';
+  const b='Nom : '+v('f1')+'\nContact : '+v('f2')+'\nProjet : '+v('f3')+'\n\n'+v('f4');
+  show('L’envoi n’a pas abouti. Votre messagerie va s’ouvrir avec votre message ; sinon, écrivez-nous à agence@aor-archi.com.',1);
+  setTimeout(()=>location.href='mailto:agence@aor-archi.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b),1200);}
+});
 }</script>
 </body>
 </html>
