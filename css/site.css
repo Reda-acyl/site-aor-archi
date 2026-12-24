@@ -297,3 +297,8 @@ footer .so{display:flex;gap:16px;margin-top:24px}footer .so a{display:inline-fle
 footer .bt a{color:#c9d0cc;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#FD9019}footer .bt a:hover{color:#FD9019}
 .gal.eq img:last-child:nth-child(even){grid-column:auto;aspect-ratio:3/2}
 .nf{padding:clamp(80px,12vw,180px) 0;text-align:center}.nf h1{font-size:clamp(56px,8vw,120px)}.nf p{color:var(--mute);margin:20px 0 32px}
+
+/* Menu à six entrées */
+.hd nav{gap:clamp(18px,2.3vw,40px)}.hd nav a{white-space:nowrap}
+@media(max-width:1120px) and (min-width:861px){.cta{display:none}}
+.ml span a,.lien{border-bottom:1px solid currentColor;color:var(--ink)}.ml span a:hover,.lien:hover{color:var(--or)}
