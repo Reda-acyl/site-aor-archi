@@ -19,7 +19,7 @@
 <link rel="preload" href="../fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=d80e7805">
+<link rel="stylesheet" href="../css/site.css?v=85a214c7">
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(32px,4vw,56px) 0 clamp(40px,5vw,72px)}
 .top h1{font-size:clamp(44px,5vw,72px);letter-spacing:-.02em}
@@ -72,7 +72,7 @@
 <p class="acc">Savoir ce que vous pouvez construire, et à quel prix, avant de vous engager.</p>
 <a class="link" href="#etudes">Voir les deux études</a></div>
 <figure class="vol"><div class="sw" id="sw"><button data-o="0" aria-pressed="false">Existant</button><button data-o="1" aria-pressed="true">Extension</button><button data-o="2" aria-pressed="false">Surélévation</button></div>
-<div class="mq" id="mq"><img src="../img/faisabilite-maison-existant.webp" alt="Maquette 3D d’une maison de plain-pied avant travaux" width="1474" height="998"><img class="on" src="../img/faisabilite-maison-extension.webp" alt="Maquette 3D d’une extension côté jardin, bardage bois et grande baie vitrée" width="1474" height="998"><img src="../img/faisabilite-maison-surelevation.webp" alt="Maquette 3D d’une surélévation avec toit Mansart en zinc" width="1474" height="998"></div>
+<div class="mq" id="mq"><img src="../img/faisabilite-maison-existant.webp" srcset="../img/s/faisabilite-maison-existant-760.webp 760w, ../img/s/faisabilite-maison-existant-1100.webp 1100w, ../img/faisabilite-maison-existant.webp 1474w" sizes="(max-width:760px) 92vw, (max-width:1240px) 90vw, 1240px" alt="Maquette 3D d’une maison de plain-pied avant travaux" width="1474" height="998"><img class="on" src="../img/faisabilite-maison-extension.webp" srcset="../img/s/faisabilite-maison-extension-760.webp 760w, ../img/s/faisabilite-maison-extension-1100.webp 1100w, ../img/faisabilite-maison-extension.webp 1474w" sizes="(max-width:760px) 92vw, (max-width:1240px) 90vw, 1240px" alt="Maquette 3D d’une extension côté jardin, bardage bois et grande baie vitrée" width="1474" height="998"><img src="../img/faisabilite-maison-surelevation.webp" srcset="../img/s/faisabilite-maison-surelevation-760.webp 760w, ../img/s/faisabilite-maison-surelevation-1100.webp 1100w, ../img/faisabilite-maison-surelevation.webp 1474w" sizes="(max-width:760px) 92vw, (max-width:1240px) 90vw, 1240px" alt="Maquette 3D d’une surélévation avec toit Mansart en zinc" width="1474" height="998"></div>
 <dl class="res" id="res" aria-live="polite"></dl>
 <figcaption>Exemple fictif, en zone urbaine : une maison de plain-pied de 64 m². En blanc, l’existant ; en bois et en zinc, le projet.</figcaption></figure></div>
 
@@ -133,7 +133,7 @@ draw(1);
 // volume de faisabilité, chargé à l'approche
 const g3=$('g3'),press=(z,b)=>z.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 const vu=new IntersectionObserver(async e=>{if(!e[0].isIntersecting)return;vu.disconnect();
- let F,m;try{F=await import('../js/faisabilite.js');m=F.monter(g3)}catch(x){console.error(x);g3.innerHTML='<img src="../img/faisabilite-maison-extension.webp" alt="Maquette d’une extension">'}
+ let F,m;try{F=await import('../js/faisabilite.js');m=F.monter(g3)}catch(x){console.error(x);g3.innerHTML='<img src="../img/faisabilite-maison-extension.webp" srcset="../img/s/faisabilite-maison-extension-760.webp 760w, ../img/s/faisabilite-maison-extension-1100.webp 1100w, ../img/faisabilite-maison-extension.webp 1474w" sizes="(max-width:760px) 92vw, (max-width:1240px) 90vw, 1240px" alt="Maquette d’une extension">'}
  if(!F)return;
  const D3={ext:'<b>24 m² créés</b> Déclaration préalable',sur:'<b>Environ 50 m² créés</b> Permis de construire',ex:'<b>64 m² existants</b> Maison de plain-pied'};
  const bil=o=>{const L=F.bilan(o);$('g3r').innerHTML=D3[o];$('g3t').innerHTML=L.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td class="${l[3]?'ok3':'no3'}" aria-label="${l[3]?'conforme':'non conforme'}">${l[3]?'✓':'✕'}</td></tr>`).join('')};

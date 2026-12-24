@@ -275,7 +275,7 @@ footer .ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax
 footer .ft img{height:110px;width:auto}
 footer b{display:block;color:#FD9019;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
 footer a:hover{color:#FD9019}
-footer .bt{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;border-top:1px solid #4a5852;margin-top:44px;padding-top:22px;color:#9aa6a0}
+footer .bt{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;border-top:1px solid #4a5852;margin-top:44px;padding-top:22px;color:#aab5af}
 @media(max-width:760px){footer .ft{grid-template-columns:minmax(0,1fr)}}
 
 .lb{position:fixed;inset:0;z-index:60;background:rgba(18,20,19,.95);display:none;place-items:center;padding:20px}
@@ -306,3 +306,4 @@ footer .bt a{color:#c9d0cc;text-decoration:underline;text-underline-offset:3px;t
 /* Titre des projets : nom, puis travaux et ville */
 .fh h1 span{display:block;font-size:.5em;line-height:1.12;font-style:italic;letter-spacing:-.005em;margin-top:.18em;color:var(--mute)}
 .fh h1 i{font-style:normal;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+footer .ft a:not(.so a){display:inline-block;min-height:26px}
