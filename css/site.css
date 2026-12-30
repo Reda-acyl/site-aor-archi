@@ -307,3 +307,13 @@ footer .bt a{color:#c9d0cc;text-decoration:underline;text-underline-offset:3px;t
 .fh h1 span{display:block;font-size:.5em;line-height:1.12;font-style:italic;letter-spacing:-.005em;margin-top:.18em;color:var(--mute)}
 .fh h1 i{font-style:normal;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 footer .ft a:not(.so a){display:inline-block;min-height:26px}
+
+/* Transition douce entre les pages */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+header{view-transition-name:entete}
+::view-transition-old(root){animation:vt-out .18s ease-out both}
+::view-transition-new(root){animation:vt-in .38s .1s ease-out both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+}
